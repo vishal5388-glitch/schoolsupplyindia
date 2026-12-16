@@ -111,11 +111,12 @@ header.site { position: sticky; top: 0; z-index: 30; background: color-mix(in sr
   .hero-img { left: auto; right: 0; width: 70%; object-position: 100% 25%; }
   .hero::after { background: linear-gradient(90deg, #0E2F5C 0%, #0E2F5C 33%, rgba(14,47,92,.72) 43%, rgba(14,47,92,0) 58%); }
 }
-.hero-inner { position: relative; z-index: 1; padding: 88px 0 132px; display: grid; gap: 24px; max-width: 620px; }
+.hero-inner { position: relative; z-index: 1; padding: 84px 0 128px; display: grid; gap: 22px; max-width: 530px; }
 .hero .eyebrow { color: #93C5FD; display: inline-flex; align-items: center; gap: 10px; }
 .hero .eyebrow::before { content: ""; width: 28px; height: 2px; background: #60A5FA; }
+.hero h1 { font-size: clamp(2.15rem, 3.65vw, 3.35rem); line-height: 1.08; }
 .hero h1 em { font-style: normal; color: #93C5FD; }
-.hero .lede { color: rgba(255,255,255,.84); }
+.hero .lede { color: rgba(255,255,255,.86); max-width: 48ch; }
 .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
 .trust { display: flex; flex-wrap: wrap; gap: 10px 22px; font-size: .92rem; color: rgba(255,255,255,.88); }
 .trust span { display: inline-flex; gap: 8px; align-items: center; }
@@ -428,8 +429,8 @@ footer a { color: #DCE6F2; text-decoration: none; } footer a:hover { color: #93C
     <div class="wrap">
       <div class="hero-inner">
         <span class="eyebrow">Complete curriculum built in your school’s name</span>
-        <h1>Books Printed <em>in Your School’s Name.</em></h1>
-        <p class="lede">We build the whole curriculum for your school—workbooks, textbooks, diaries and notebooks for every class—crafted and printed exclusively in your school’s name, with your crest and motto on every page. We also supply uniforms, ties, belts and prizes.</p>
+        <h1>Books Printed &amp; Curriculum Designed by Us <em>in Your School’s Name.</em></h1>
+        <p class="lede">Workbooks, textbooks, diaries and notebooks for every class—with your crest and motto on the cover and across every page. We also supply uniforms, ties, belts and prizes.</p>
         <div class="hero-actions">
           <a class="btn btn-accent" href="#quote" data-pick="Books &amp; workbooks">Get a free quote <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
           <a class="btn btn-glass" href="#work">See our work</a>
