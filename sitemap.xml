@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"
+        xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
+  <url>
+    <loc>https://schoolsupplyindia.com/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://schoolsupplyindia.com/img/hero.jpg?v=3</image:loc>
+      <image:title>Books Printed and Curriculum Designed in Your School's Name — School Supply India</image:title>
+      <image:caption>Custom school curriculum books, workbooks, uniforms, ties, belts, medals and trophies</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://schoolsupplyindia.com/img/books.jpg</image:loc>
+      <image:title>Custom Printed School Books, Workbooks, Diaries and Notebooks</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://schoolsupplyindia.com/img/uniforms.jpg</image:loc>
+      <image:title>School Uniforms with Custom School Crest — Shirts, Trousers, Skirts, Blazers and Sweaters</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://schoolsupplyindia.com/img/ties.jpg</image:loc>
+      <image:title>Custom Woven School Ties, Monogram Belts and Crest Badges</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://schoolsupplyindia.com/img/prizes.jpg</image:loc>
+      <image:title>Engraved School Trophies, Medals, Shields and Certificates</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://schoolsupplyindia.com/img/logo.png?v=2</image:loc>
+      <image:title>School Supply India Official Logo</image:title>
+    </image:image>
+    <video:video>
+      <video:thumbnail_loc>https://schoolsupplyindia.com/work/clip-poster.jpg?v=3</video:thumbnail_loc>
+      <video:title>Custom Nursery English and Maths Workbooks for The Discovery School</video:title>
+      <video:description>Sample walkthrough of Nursery English 1 and Maths 1 full-colour workbooks designed and printed in the school's name by School Supply India.</video:description>
+      <video:content_loc>https://schoolsupplyindia.com/work/discovery-school-nursery-books.mp4?v=3</video:content_loc>
+      <video:duration>16</video:duration>
+    </video:video>
+  </url>
+</urlset>

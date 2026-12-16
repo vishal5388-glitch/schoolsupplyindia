@@ -1,0 +1,17 @@
+{
+  "name": "School Supply India",
+  "short_name": "School Supply India",
+  "description": "Custom school curriculum design and book printing in your school's name, plus school uniforms, ties, belts, and trophies across India.",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#F4F8FC",
+  "theme_color": "#124076",
+  "icons": [
+    {
+      "src": "img/logo.png?v=2",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
