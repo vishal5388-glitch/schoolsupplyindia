@@ -1213,33 +1213,39 @@ form.addEventListener("submit", async e => {
   }
 
   let emailed = false;
+  let apiMsg = "";
   if (CONTACT.email && submitBtn) {
     const origHTML = submitBtn.innerHTML;
     submitBtn.disabled = true;
     submitBtn.textContent = "Sending request...";
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), 5000);
     try {
+      const fd = new FormData();
+      fd.append("School", v("fSchool"));
+      fd.append("Contact", v("fPerson"));
+      fd.append("Phone", v("fPhone"));
+      fd.append("City", v("fCity"));
+      fd.append("State", v("fState"));
+      fd.append("Board", v("fBoard"));
+      fd.append("Approx Students", v("fStrength") || "Not specified");
+      fd.append("Needed By", v("fNeed"));
+      fd.append("Products", cats.join(", "));
+      fd.append("Details", v("fNotes") || "—");
+      fd.append("_subject", "New quote request: " + v("fSchool") + " (" + v("fCity") + ")");
+      fd.append("_template", "table");
+      fd.append("_captcha", "false");
       const resp = await fetch("https://formsubmit.co/ajax/" + encodeURIComponent(CONTACT.email), {
         method: "POST",
-        headers: { "Content-Type": "application/json", "Accept": "application/json" },
-        body: JSON.stringify({
-          School: v("fSchool"),
-          Contact: v("fPerson"),
-          Phone: v("fPhone"),
-          City: v("fCity"),
-          State: v("fState"),
-          Board: v("fBoard"),
-          "Approx Students": v("fStrength") || "Not specified",
-          "Needed By": v("fNeed"),
-          Products: cats.join(", "),
-          Details: v("fNotes") || "—",
-          _subject: "New quote request: " + v("fSchool") + " (" + v("fCity") + ")",
-          _template: "table",
-          _captcha: "false"
-        })
+        headers: { "Accept": "application/json" },
+        body: fd,
+        signal: ctrl.signal
       });
       const data = await resp.json().catch(() => ({}));
+      apiMsg = String(data.message || "");
       emailed = resp.ok && (data.success === "true" || data.success === true);
     } catch {}
+    clearTimeout(timer);
     submitBtn.disabled = false;
     submitBtn.innerHTML = origHTML;
   }
@@ -1247,6 +1253,9 @@ form.addEventListener("submit", async e => {
   if (emailed) {
     resultTitle.textContent = "Quote request sent";
     resultMsg.textContent = "Your request has been emailed to " + CONTACT.email + ". For an even faster reply, you can also send it on WhatsApp below.";
+  } else if (/activat/i.test(apiMsg)) {
+    resultTitle.textContent = "Check inbox to activate auto-email";
+    resultMsg.textContent = "We sent a one-time Activate Form link to " + CONTACT.email + ". Meanwhile, click Send on WhatsApp or Send via Email below to send this quote right now.";
   } else {
     resultTitle.textContent = "Your request is ready to send";
     resultMsg.textContent = "Click WhatsApp or Email below to send it directly to us, or copy the summary. We reply within one working day.";
