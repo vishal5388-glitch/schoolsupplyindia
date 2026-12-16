@@ -85,6 +85,8 @@ p { margin: 0; }
 .topbar .wrap { display: flex; justify-content: space-between; gap: 16px; padding: 8px 0; flex-wrap: wrap; }
 .topbar b { color: #93C5FD; font-weight: 700; }
 .topbar .tb-right { display: flex; gap: 20px; color: #A6BCD6; }
+.contact-link { color: inherit; text-decoration: none; }
+.contact-link:hover { text-decoration: underline; }
 @media (max-width: 720px) { .topbar .tb-right { display: none; } }
 header.site { position: sticky; top: 0; z-index: 30; background: color-mix(in srgb, var(--surface) 92%, transparent); backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
 .nav { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 12px 0; }
@@ -773,13 +775,18 @@ footer a { color: #DCE6F2; text-decoration: none; } footer a:hover { color: #93C
           </div>
           <div class="field"><label for="fNotes">Details (quantities, colours, event dates)</label><textarea id="fNotes" name="notes" placeholder="e.g. English and Maths workbooks for Nursery to Class 5, 850 copies of each, plus 850 school diaries"></textarea></div>
           <div class="form-err" id="formErr" role="alert"></div>
-          <div><button class="btn btn-primary" type="submit">Prepare my quote request <svg aria-hidden="true"><use href="#i-arrow"/></svg></button></div>
+          <div><button class="btn btn-primary" type="submit" id="submitBtn">Send quote request <svg aria-hidden="true"><use href="#i-arrow"/></svg></button></div>
         </form>
         <div class="result" id="result" aria-live="polite">
-          <h3>Your request is ready to send</h3>
-          <p style="color:var(--muted)">Copy it and send it to us by WhatsApp or email. We reply within one working day.</p>
+          <h3 id="resultTitle">Your request is ready to send</h3>
+          <p id="resultMsg" style="color:var(--muted)">Send it directly to us on WhatsApp or email, or copy the summary below. We reply within one working day.</p>
           <pre id="resultText"></pre>
-          <div class="hero-actions"><button class="btn btn-accent" type="button" id="copyBtn">Copy request</button><button class="btn btn-ghost" type="button" id="editBtn">Edit details</button></div>
+          <div class="hero-actions">
+            <a class="btn" id="resWaBtn" style="background:#1F9D55;color:#FFFFFF" target="_blank" rel="noopener">Send on WhatsApp</a>
+            <a class="btn btn-primary" id="resMailBtn">Send via Email</a>
+            <button class="btn btn-ghost" type="button" id="copyBtn">Copy request</button>
+            <button class="btn btn-ghost" type="button" id="editBtn">Edit details</button>
+          </div>
         </div>
       </div>
     </div>
@@ -841,10 +848,19 @@ const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;",
 // Contact details
 ["cEmail", "fEmail", "tbEmail"].forEach(id => {
   const el = document.getElementById(id);
-  if (CONTACT.email) el.textContent = CONTACT.email;
-  else (el.closest(".contact-cards > div") || el).remove();
+  if (!el) return;
+  if (CONTACT.email) {
+    el.innerHTML = `<a class="contact-link" href="mailto:${esc(CONTACT.email)}">${esc(CONTACT.email)}</a>`;
+  } else {
+    (el.closest(".contact-cards > div") || el).remove();
+  }
 });
-["cPhone", "fPhoneF", "tbPhone"].forEach(id => document.getElementById(id).textContent = CONTACT.phone);
+["cPhone", "fPhoneF", "tbPhone"].forEach(id => {
+  const el = document.getElementById(id);
+  if (!el) return;
+  const tel = CONTACT.phone.replace(/[^+\d]/g, "");
+  el.innerHTML = `<a class="contact-link" href="tel:${esc(tel)}">${esc(CONTACT.phone)}</a>`;
+});
 if (CONTACT.whatsapp) {
   const wa = document.getElementById("waBtn");
   wa.href = "https://wa.me/" + CONTACT.whatsapp + "?text=" + encodeURIComponent("Hello School Supply India, I would like a quote for books for my school.");
@@ -938,7 +954,13 @@ nameInput.addEventListener("change", () => { const f = document.getElementById("
 
 const form = document.getElementById("quoteForm");
 const result = document.getElementById("result");
-form.addEventListener("submit", e => {
+const submitBtn = document.getElementById("submitBtn");
+const resultTitle = document.getElementById("resultTitle");
+const resultMsg = document.getElementById("resultMsg");
+const resWaBtn = document.getElementById("resWaBtn");
+const resMailBtn = document.getElementById("resMailBtn");
+
+form.addEventListener("submit", async e => {
   e.preventDefault();
   const missing = [];
   ["fSchool", "fPerson", "fCity", "fState", "fPhone"].forEach(id => {
@@ -963,7 +985,62 @@ form.addEventListener("submit", e => {
     "Products: " + cats.join(", "),
     v("fNotes") ? "\nDetails: " + v("fNotes") : ""
   ].join("\n").trim();
+
   document.getElementById("resultText").textContent = text;
+  if (CONTACT.whatsapp && resWaBtn) {
+    resWaBtn.href = "https://wa.me/" + CONTACT.whatsapp + "?text=" + encodeURIComponent(text);
+    resWaBtn.style.display = "inline-flex";
+  } else if (resWaBtn) {
+    resWaBtn.style.display = "none";
+  }
+  if (CONTACT.email && resMailBtn) {
+    const subj = "Quote request: " + v("fSchool") + " (" + v("fCity") + ")";
+    resMailBtn.href = "mailto:" + CONTACT.email + "?subject=" + encodeURIComponent(subj) + "&body=" + encodeURIComponent(text);
+    resMailBtn.style.display = "inline-flex";
+  } else if (resMailBtn) {
+    resMailBtn.style.display = "none";
+  }
+
+  let emailed = false;
+  if (CONTACT.email && submitBtn) {
+    const origHTML = submitBtn.innerHTML;
+    submitBtn.disabled = true;
+    submitBtn.textContent = "Sending request...";
+    try {
+      const resp = await fetch("https://formsubmit.co/ajax/" + encodeURIComponent(CONTACT.email), {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "Accept": "application/json" },
+        body: JSON.stringify({
+          School: v("fSchool"),
+          Contact: v("fPerson"),
+          Phone: v("fPhone"),
+          City: v("fCity"),
+          State: v("fState"),
+          Board: v("fBoard"),
+          "Approx Students": v("fStrength") || "Not specified",
+          "Needed By": v("fNeed"),
+          Products: cats.join(", "),
+          Details: v("fNotes") || "—",
+          _subject: "New quote request: " + v("fSchool") + " (" + v("fCity") + ")",
+          _template: "table",
+          _captcha: "false"
+        })
+      });
+      const data = await resp.json().catch(() => ({}));
+      emailed = resp.ok && (data.success === "true" || data.success === true);
+    } catch {}
+    submitBtn.disabled = false;
+    submitBtn.innerHTML = origHTML;
+  }
+
+  if (emailed) {
+    resultTitle.textContent = "Quote request sent";
+    resultMsg.textContent = "Your request has been emailed to " + CONTACT.email + ". For an even faster reply, you can also send it on WhatsApp below.";
+  } else {
+    resultTitle.textContent = "Your request is ready to send";
+    resultMsg.textContent = "Click WhatsApp or Email below to send it directly to us, or copy the summary. We reply within one working day.";
+  }
+
   form.style.display = "none";
   result.classList.add("show");
   result.scrollIntoView({ behavior: "smooth", block: "start" });
