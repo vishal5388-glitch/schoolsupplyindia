@@ -145,12 +145,12 @@ header.site { position: sticky; top: 0; z-index: 30; background: color-mix(in sr
 @media (max-width: 480px) { .quick-grid { grid-template-columns: 1fr; } .quick a { border-right: 0; border-bottom: 1px solid var(--line); } .quick a:last-child { border-bottom: 0; } }
 
 /* Sections */
-section { padding: 100px 0; }
-.sec-head { display: grid; gap: 14px; margin-bottom: 48px; }
-.sec-head.split { grid-template-columns: 1fr 1fr; align-items: end; gap: 48px; }
+section { padding: 54px 0; }
+.sec-head { display: grid; gap: 12px; margin-bottom: 30px; }
+.sec-head.split { grid-template-columns: 1fr 1fr; align-items: end; gap: 36px; }
 .sec-head.center { justify-items: center; text-align: center; }
 .sec-head.center .lede { text-align: center; }
-@media (max-width: 860px) { .sec-head.split { grid-template-columns: 1fr; gap: 14px; } section { padding: 72px 0; } }
+@media (max-width: 860px) { .sec-head.split { grid-template-columns: 1fr; gap: 14px; } section { padding: 40px 0; } }
 
 /* Products */
 .products { display: grid; gap: 28px; }
@@ -234,60 +234,49 @@ video::-internal-media-controls-download-button { display: none; }
 .house { display: inline-flex; align-items: center; gap: 8px; border: 1.5px solid var(--line); background: var(--surface); color: var(--ink); border-radius: 999px; padding: 6px 12px 6px 8px; font: 500 .88rem var(--font-body); cursor: pointer; }
 .house .dot { width: 14px; height: 14px; border-radius: 50%; background: var(--c); }
 .house[aria-pressed="true"] { border-color: var(--ink); font-weight: 700; }
-.kit { position: relative; height: 552px; min-width: 0; }
+.kit { position: relative; height: 486px; min-width: 0; }
 .kit > * { position: absolute; }
-.notebook { left: 0; top: 40px; width: 300px; height: 400px; transform: rotate(-5deg); border-radius: 4px 14px 14px 4px; background: #0E2F5C; color: #FFFFFF; box-shadow: 0 2px 4px rgba(0,0,0,.15), 0 22px 40px rgba(0,0,0,.22); overflow: hidden; }
+.notebook { left: 0; top: 18px; width: 282px; height: 378px; transform: rotate(-3.5deg); border-radius: 4px 14px 14px 4px; background: #0E2F5C; color: #FFFFFF; box-shadow: 0 2px 4px rgba(0,0,0,.15), 0 22px 40px rgba(0,0,0,.22); overflow: hidden; }
 .notebook::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 22px; background: rgba(0,0,0,.28); }
 .nb-band { position: absolute; left: 22px; right: 0; top: 0; height: 10px; background: var(--house); transition: background .3s; }
-.nb-inner { position: absolute; inset: 34px 22px 22px 44px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 10px; }
-.nb-crest { width: 70px; height: 80px; }
-.nb-school { font-family: var(--font-display); font-size: 1.3rem; line-height: 1.15; overflow-wrap: anywhere; }
-.nb-motto { font-size: .68rem; letter-spacing: .2em; text-transform: uppercase; opacity: .75; }
-.nb-fields { margin-top: auto; width: 100%; display: grid; gap: 9px; text-align: left; font-size: .72rem; letter-spacing: .06em; text-transform: uppercase; opacity: .85; }
+.nb-inner { position: absolute; inset: 32px 20px 20px 42px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 10px; }
+.nb-crest { width: 66px; height: 74px; }
+.nb-school { font-family: var(--font-display); font-size: 1.24rem; line-height: 1.15; overflow-wrap: anywhere; }
+.nb-motto { font-size: .66rem; letter-spacing: .2em; text-transform: uppercase; opacity: .75; }
+.nb-fields { margin-top: auto; width: 100%; display: grid; gap: 8px; text-align: left; font-size: .7rem; letter-spacing: .06em; text-transform: uppercase; opacity: .85; }
 .nb-fields div { border-bottom: 1px solid rgba(255,255,255,.45); padding-bottom: 2px; }
-.nb-pages { position: absolute; right: 14px; bottom: 10px; font-size: .62rem; opacity: .6; letter-spacing: .08em; }
-.shirt { right: 0; top: 10px; width: 250px; transform: rotate(4deg); }
-.shirt-body { position: relative; height: 300px; background: linear-gradient(180deg, #FFFFFF, #F1F3F0); border-radius: 10px 10px 6px 6px; box-shadow: 0 2px 4px rgba(0,0,0,.12), 0 18px 36px rgba(0,0,0,.2); overflow: hidden; }
-.collar { position: absolute; left: 50%; top: 0; width: 120px; height: 46px; transform: translateX(-50%); background: #F6F7F5; clip-path: polygon(0 0, 50% 100%, 100% 0, 84% 0, 50% 62%, 16% 0); filter: drop-shadow(0 3px 3px rgba(0,0,0,.28)); z-index: 1; }
-.shirt-body::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(90deg, transparent 21%, rgba(0,0,0,.06) 22%, transparent 24%, transparent 76%, rgba(0,0,0,.06) 78%, transparent 79%), linear-gradient(180deg, transparent 52%, rgba(0,0,0,.05) 53%, transparent 56%); }
-.shirt-body::before { content: ""; position: absolute; left: 50%; top: 0; width: 60px; height: 26px; transform: translateX(-50%); background: var(--house); clip-path: polygon(0 0, 100% 0, 50% 100%); transition: background .3s; }
-.placket { position: absolute; left: 50%; top: 40px; bottom: 0; width: 18px; transform: translateX(-50%); border-left: 1px solid #DCE1DD; border-right: 1px solid #DCE1DD; display: flex; flex-direction: column; align-items: center; justify-content: space-around; padding: 6px 0 30px; }
-.placket i { width: 8px; height: 8px; border-radius: 50%; background: #E3E7E4; box-shadow: inset 0 0 0 1.5px #C5CCC7; }
-.pocket { position: absolute; right: 30px; top: 74px; width: 72px; height: 82px; border: 1px solid #DCE1DD; border-radius: 0 0 10px 10px; display: grid; justify-items: center; align-content: start; gap: 2px; padding-top: 14px; background: #FBFCFB; }
-.pocket-band { position: absolute; left: 0; right: 0; top: 0; height: 6px; background: var(--house); transition: background .3s; }
-.pocket svg { width: 32px; height: 36px; }
-.pocket span { font-family: var(--font-display); font-size: .7rem; color: #124076; letter-spacing: .06em; }
-.hangtag { position: absolute; right: -18px; bottom: -40px; width: 170px; background: #E9D9B4; color: #3B2A0B; border-radius: 6px 6px 6px 6px; padding: 10px 12px 10px 22px; transform: rotate(6deg); z-index: 5; box-shadow: 0 8px 16px rgba(0,0,0,.18); display: grid; gap: 2px; }
-.hangtag::before { content: ""; position: absolute; left: 8px; top: 50%; width: 7px; height: 7px; margin-top: -4px; border-radius: 50%; background: var(--paper); box-shadow: inset 0 0 0 1px rgba(0,0,0,.2); }
-.hangtag b { font-family: var(--font-display); font-weight: 400; font-size: .82rem; line-height: 1.15; overflow-wrap: anywhere; }
-.hangtag span { font-size: .66rem; letter-spacing: .04em; }
-.hangtag em { font-style: normal; font-size: .62rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--house); filter: brightness(.8); transition: color .3s; }
-.tie { left: 318px; top: 290px; width: 74px; height: 250px; transform: rotate(14deg); filter: drop-shadow(0 14px 18px rgba(0,0,0,.25)); }
-.tie-knot { width: 46px; height: 40px; margin: 0 auto; clip-path: polygon(0 0, 100% 0, 82% 100%, 18% 100%); background: repeating-linear-gradient(135deg, #0E2F5C 0 10px, var(--house) 10px 15px); }
-.tie-blade { width: 74px; height: 210px; clip-path: polygon(28% 0, 72% 0, 100% 86%, 50% 100%, 0 86%); background: repeating-linear-gradient(135deg, #0E2F5C 0 14px, var(--house) 14px 21px); display: grid; place-items: center; }
-.tie-mono { font-family: var(--font-display); font-size: .8rem; color: #FFFFFF; background: #0E2F5C; padding: 2px 6px; border-radius: 3px; margin-top: 70px; letter-spacing: .05em; }
-.belt { right: 0; bottom: 18px; width: 300px; height: 46px; transform: rotate(-3deg); display: flex; align-items: center; }
-.belt-strap { flex: 1; height: 30px; background: repeating-linear-gradient(90deg, #0E2F5C 0 8px, var(--house) 8px 12px); border-radius: 2px; transition: background .3s; }
-.buckle { width: 96px; height: 46px; flex: none; border-radius: 6px; background: linear-gradient(145deg, #F8FAFC, #94A3B8 55%, #E2E8F0); display: grid; place-items: center; box-shadow: 0 8px 18px rgba(0,0,0,.25), inset 0 0 0 3px rgba(255,255,255,.45); }
-.buckle span { font-family: var(--font-display); color: #0F1E33; font-size: 1.2rem; letter-spacing: .06em; }
-.kit-note { position: absolute; left: 6px; bottom: -8px; font-size: .78rem; color: var(--muted); }
-@media (max-width: 1020px) { .studio-grid { grid-template-columns: 1fr; gap: 32px; } .kit { max-width: 560px; width: 100%; margin: 0 auto; } }
-.notebook { z-index: 1; } .shirt { z-index: 2; } .tie { z-index: 3; } .belt { z-index: 4; }
-@media (max-width: 620px) { .studio-copy { padding-left: 14px; } .kit { width: 560px; max-width: none; margin: 0; zoom: .72; } }
-@media (max-width: 440px) { .kit { zoom: .62; } }
-@media (max-width: 380px) { .kit { zoom: .56; } }
+.nb-pages { position: absolute; right: 14px; bottom: 10px; font-size: .6rem; opacity: .6; letter-spacing: .08em; }
+.shirt { right: 8px; top: 6px; width: 290px; filter: drop-shadow(0 14px 26px rgba(15,30,51,.16)); }
+.shirt-svg { display: block; width: 100%; height: auto; }
+.tie { left: 256px; top: 158px; width: 72px; filter: drop-shadow(0 10px 18px rgba(15,30,51,.22)); transform: rotate(-4deg); }
+.tie-svg { display: block; width: 100%; height: auto; }
+.belt { right: 12px; bottom: 38px; width: 292px; height: 44px; display: flex; align-items: center; filter: drop-shadow(0 8px 16px rgba(15,30,51,.2)); }
+.belt-strap { flex: 1; height: 28px; background: repeating-linear-gradient(90deg, #0E2F5C 0 10px, var(--house) 10px 15px, #FFFFFF 15px 17px, var(--house) 17px 22px); border-radius: 3px; border: 1px solid rgba(15,30,51,.25); transition: background .3s; }
+.buckle { width: 88px; height: 42px; flex: none; border-radius: 6px; background: linear-gradient(145deg, #FFFFFF, #CBD5E1 52%, #E2E8F0); display: grid; place-items: center; box-shadow: 0 4px 10px rgba(0,0,0,.18), inset 0 0 0 2.5px #94A3B8; }
+.buckle span { font-family: var(--font-display); color: #0E2F5C; font-size: 1.12rem; letter-spacing: .06em; }
+.kit-meta { left: 0; bottom: -2px; right: 0; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.kit-pill { display: inline-flex; align-items: center; gap: 8px; background: var(--paper); border: 1px solid var(--line); border-radius: 999px; padding: 5px 12px; font-size: .78rem; color: var(--ink); }
+.kit-pill b { font-weight: 600; max-width: 190px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.kit-pill em { font-style: normal; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; font-size: .7rem; color: var(--house); filter: brightness(.82); transition: color .3s; }
+.kit-pill em.light { color: #9A7200; filter: none; }
+.kit-note { font-size: .78rem; color: var(--muted); }
+@media (max-width: 1020px) { .studio-grid { grid-template-columns: 1fr; gap: 28px; } .kit { max-width: 580px; width: 100%; margin: 0 auto; } }
+.notebook { z-index: 1; } .shirt { z-index: 2; } .tie { z-index: 3; } .belt { z-index: 4; } .kit-meta { z-index: 5; }
+@media (max-width: 620px) { .studio-copy { padding-left: 14px; } .kit { width: 580px; max-width: none; margin: 0; zoom: .68; } }
+@media (max-width: 440px) { .kit { zoom: .58; } }
+@media (max-width: 380px) { .kit { zoom: .52; } }
 
 /* Photo band */
 .photoband { position: relative; color: #fff; padding: 0; overflow: hidden; background: #0E2F5C; }
 .photoband img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 18%; }
 .photoband::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(11,37,73,.97) 0%, rgba(11,37,73,.9) 38%, rgba(11,37,73,.25) 62%, rgba(11,37,73,0) 80%); }
-.pb-inner { position: relative; z-index: 1; padding: 480px 0 56px; display: grid; gap: 30px; }
+.pb-inner { position: relative; z-index: 1; padding: 330px 0 44px; display: grid; gap: 26px; }
 .pb-inner h2 { max-width: 18ch; }
 .pledges { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: rgba(255,255,255,.18); border-radius: 14px; overflow: hidden; }
-.pledges div { background: rgba(11,37,73,.74); backdrop-filter: blur(8px); padding: 22px; display: grid; gap: 4px; }
+.pledges div { background: rgba(11,37,73,.74); backdrop-filter: blur(8px); padding: 20px; display: grid; gap: 4px; }
 .pledges b { font-family: var(--font-display); font-weight: 400; font-size: 2rem; color: #93C5FD; line-height: 1.1; }
 .pledges span { color: rgba(255,255,255,.84); font-size: .94rem; }
-@media (max-width: 860px) { .pledges { grid-template-columns: 1fr 1fr; } .pb-inner { padding-top: 290px; } .photoband img { bottom: auto; height: 340px; object-position: 30% 20%; } .photoband::after { background: linear-gradient(180deg, rgba(11,37,73,0) 0, rgba(11,37,73,0) 180px, rgba(11,37,73,.97) 330px); } }
+@media (max-width: 860px) { .pledges { grid-template-columns: 1fr 1fr; } .pb-inner { padding-top: 230px; } .photoband img { bottom: auto; height: 270px; object-position: 30% 20%; } .photoband::after { background: linear-gradient(180deg, rgba(11,37,73,0) 0, rgba(11,37,73,0) 140px, rgba(11,37,73,.97) 260px); } }
 @media (max-width: 420px) { .pledges { grid-template-columns: 1fr; } }
 
 /* How it works */
@@ -612,31 +601,71 @@ footer a { color: #DCE6F2; text-decoration: none; } footer a:hover { color: #93C
           <div class="nb-pages">192 PAGES · HARDBOUND</div>
         </div>
         <div class="shirt" aria-hidden="true">
-          <div class="shirt-body">
-            <div class="collar"></div>
-            <div class="placket"><i></i><i></i><i></i><i></i></div>
-            <div class="pocket">
-              <div class="pocket-band"></div>
-              <svg viewBox="0 0 44 50" style="color:#124076"><use href="#crest"/></svg>
-              <span data-bind="mono">DS</span>
-            </div>
-          </div>
-          <div class="hangtag">
-            <b data-bind="school">The Discovery School</b>
-            <span>Summer shirt · Size 32</span>
-            <em id="cardFoot">Raman House</em>
-          </div>
+          <svg class="shirt-svg" viewBox="0 0 300 280" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="sh-body" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#FFFFFF"/>
+                <stop offset="100%" stop-color="#F1F5FA"/>
+              </linearGradient>
+              <linearGradient id="sh-sleeve" x1="0" y1="0" x2="1" y2="0.6">
+                <stop offset="0%" stop-color="#F8FAFC"/>
+                <stop offset="100%" stop-color="#E8EFF7"/>
+              </linearGradient>
+            </defs>
+            <!-- Tailored shirt silhouette with tapered sleeves & yoke -->
+            <path d="M106 16 L60 30 L12 104 L52 134 L72 104 V266 H228 V104 L248 134 L288 104 L240 30 L194 16 Q150 32 106 16 Z" fill="url(#sh-body)" stroke="#CFDCEB" stroke-width="2" stroke-linejoin="round"/>
+            <!-- Sleeve fold seams & cuffs -->
+            <path d="M60 30 L72 104 L52 134 L12 104 Z" fill="url(#sh-sleeve)" opacity=".45"/>
+            <path d="M240 30 L228 104 L248 134 L288 104 Z" fill="url(#sh-sleeve)" opacity=".45"/>
+            <path d="M18 96 L56 125 M282 96 L244 125" stroke="#CBD8E8" stroke-width="1.5" stroke-dasharray="3 2"/>
+            <!-- Inner collar yoke & house accent neckband -->
+            <path d="M106 16 Q150 42 194 16 L184 36 Q150 56 116 36 Z" fill="#E6EEF7"/>
+            <path d="M116 20 Q150 44 184 20 L180 28 Q150 50 120 28 Z" fill="var(--house)"/>
+            <!-- Crisp pointed collar flaps -->
+            <path d="M106 14 L148 44 L112 66 L94 34 Z" fill="#FFFFFF" stroke="#CBD8E8" stroke-width="1.6" stroke-linejoin="round"/>
+            <path d="M194 14 L152 44 L188 66 L206 34 Z" fill="#FFFFFF" stroke="#CBD8E8" stroke-width="1.6" stroke-linejoin="round"/>
+            <!-- Stitched center button placket + pearlescent buttons -->
+            <rect x="142" y="44" width="16" height="222" fill="#F8FAFD" stroke="#DAE5F2" stroke-width="1.2"/>
+            <circle cx="150" cy="74" r="4" fill="#FFFFFF" stroke="#B7C7DB" stroke-width="1.5"/>
+            <circle cx="150" cy="122" r="4" fill="#FFFFFF" stroke="#B7C7DB" stroke-width="1.5"/>
+            <circle cx="150" cy="170" r="4" fill="#FFFFFF" stroke="#B7C7DB" stroke-width="1.5"/>
+            <circle cx="150" cy="218" r="4" fill="#FFFFFF" stroke="#B7C7DB" stroke-width="1.5"/>
+            <!-- Tailored chest pocket with house trim, embroidered crest & live monogram -->
+            <path d="M174 82 H222 V128 Q222 140 198 144 Q174 140 174 128 Z" fill="#FFFFFF" stroke="#D1DFEE" stroke-width="1.5"/>
+            <rect x="174" y="82" width="48" height="6" fill="var(--house)"/>
+            <path d="M198 94 L210 98 V108 C210 116 204 121 198 123 C192 121 186 116 186 108 V98 Z" fill="#124076"/>
+            <path d="M192 103 Q196 101.5 198 103.5 Q200 101.5 204 103 V111 Q200 109.5 198 111.5 Q196 109.5 192 111 Z" fill="#FFFFFF"/>
+            <text x="198" y="136" text-anchor="middle" font-family="Gloock, Georgia, serif" font-size="11.5" font-weight="700" fill="#0E2F5C" data-bind="mono">DS</text>
+          </svg>
         </div>
         <div class="tie" aria-hidden="true">
-          <div class="tie-knot"></div>
-          <div class="tie-blade"><span class="tie-mono" data-bind="mono">DS</span></div>
+          <svg class="tie-svg" viewBox="0 0 80 236" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <pattern id="tie-stripe" width="22" height="22" patternUnits="userSpaceOnUse" patternTransform="rotate(42)">
+                <rect width="22" height="22" fill="#0E2F5C"/>
+                <rect x="0" y="0" width="9" height="22" fill="var(--house)"/>
+                <rect x="9" y="0" width="2" height="22" fill="#FFFFFF" opacity=".88"/>
+              </pattern>
+            </defs>
+            <!-- Tailored Windsor knot -->
+            <path d="M18 4 H62 L52 40 H28 Z" fill="url(#tie-stripe)" stroke="#091E3C" stroke-width="1.5" stroke-linejoin="round"/>
+            <path d="M28 40 H52 L68 192 L40 228 L12 192 Z" fill="url(#tie-stripe)" stroke="#091E3C" stroke-width="1.5" stroke-linejoin="round"/>
+            <!-- Subtle center dimple + crisp silk sheen -->
+            <path d="M36 28 Q40 42 44 28" fill="none" stroke="rgba(0,0,0,.35)" stroke-width="2"/>
+            <!-- Woven monogram crest plate near blade tip -->
+            <rect x="23" y="142" width="34" height="20" rx="4" fill="#0E2F5C" stroke="#FFFFFF" stroke-width="1.2" opacity=".95"/>
+            <text x="40" y="156" text-anchor="middle" font-family="Gloock, Georgia, serif" font-size="11.5" font-weight="700" fill="#FFFFFF" data-bind="mono">DS</text>
+          </svg>
         </div>
         <div class="belt" aria-hidden="true">
           <div class="belt-strap"></div>
           <div class="buckle"><span data-bind="mono">DS</span></div>
           <div class="belt-strap" style="flex:.35"></div>
         </div>
-        <span class="kit-note">Example preview. Final artwork is proofed with your school.</span>
+        <div class="kit-meta">
+          <span class="kit-pill"><b data-bind="school">The Discovery School</b> · <em id="cardFoot">Raman House</em></span>
+          <span class="kit-note">Example preview · Final artwork proofed with your school</span>
+        </div>
       </div>
     </div>
   </section>
