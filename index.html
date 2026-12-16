@@ -202,8 +202,15 @@ video::-internal-media-controls-download-button { display: none; }
 /* Recent work */
 .any-book { font-family: var(--font-display); font-size: clamp(1.25rem, 2vw, 1.6rem); color: var(--accent-text); line-height: 1.2; }
 .work-grid { display: grid; grid-template-columns: 1.45fr .9fr; gap: 24px; align-items: stretch; }
-.video-card { border-radius: 18px; overflow: hidden; background: #0B1F3A; box-shadow: var(--shadow); min-width: 0; align-self: start; }
-.video-card video { display: block; width: 100%; aspect-ratio: 16 / 9; background: #0B1F3A; }
+.video-card { position: relative; border-radius: 18px; overflow: hidden; background: #0B1F3A; box-shadow: var(--shadow); min-width: 0; align-self: start; }
+.video-card video { display: block; width: 100%; aspect-ratio: 16 / 9; background: #0B1F3A; pointer-events: none; }
+.video-shield { position: absolute; inset: 0; z-index: 2; display: flex; flex-direction: column; justify-content: space-between; padding: 12px 14px; cursor: pointer; background: linear-gradient(to top, rgba(11,31,58,.62) 0%, rgba(11,31,58,0) 28%); }
+.video-watermark { align-self: flex-start; font-size: .72rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: rgba(255,255,255,.88); background: rgba(14,47,92,.62); border: 1px solid rgba(255,255,255,.2); padding: 4px 10px; border-radius: 999px; backdrop-filter: blur(4px); pointer-events: none; }
+.video-bar { display: flex; align-items: center; gap: 10px; color: #FFFFFF; font-size: .8rem; font-weight: 600; }
+.video-toggle { border: 0; background: #2563EB; color: #FFFFFF; border-radius: 999px; padding: 6px 14px; font: 700 .78rem var(--font-body); cursor: pointer; box-shadow: 0 2px 8px rgba(0,0,0,.25); }
+.video-toggle:hover { background: #1D4ED8; }
+.video-track { flex: 1; height: 5px; border-radius: 999px; background: rgba(255,255,255,.28); overflow: hidden; }
+.video-fill { width: 0%; height: 100%; background: #60A5FA; border-radius: 999px; transition: width .15s linear; }
 .facts { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 26px; display: grid; gap: 16px; align-content: start; min-width: 0; }
 .facts dl { margin: 0; display: grid; }
 .facts dl div { display: grid; grid-template-columns: 104px 1fr; gap: 12px; padding: 10px 0; border-top: 1px solid var(--line); }
@@ -424,7 +431,7 @@ footer a { color: #DCE6F2; text-decoration: none; } footer a:hover { color: #93C
 
 <main id="top">
   <section class="hero" style="padding:0">
-    <img class="hero-img" src="img/hero.jpg" alt="A stack of hardbound school books and a spiral notebook beside a folded uniform shirt with a crest, a striped tie, a belt, a medal and a trophy on a green table" fetchpriority="high">
+    <img class="hero-img protected" src="img/hero.jpg?v=2" alt="A stack of hardbound school books and a spiral notebook beside Nursery English 1 and Maths 1 workbooks printed for The Discovery School, a striped tie, a belt, a medal and a trophy on a navy table" draggable="false" fetchpriority="high">
     <div class="wrap">
       <div class="hero-inner">
         <span class="eyebrow">Books for schools, colleges and institutions</span>
@@ -498,7 +505,15 @@ footer a { color: #DCE6F2; text-decoration: none; } footer a:hover { color: #93C
 
       <div class="work-grid">
         <div class="video-card protected">
-          <video id="workVideo" src="work/discovery-school-nursery-books.mp4" poster="work/clip-poster.jpg" muted loop playsinline autoplay controls controlslist="nodownload noremoteplayback noplaybackrate" disablepictureinpicture preload="metadata" draggable="false" aria-label="Clip showing Nursery English 1 and Maths 1 workbooks printed for The Discovery School"></video>
+          <video id="workVideo" src="work/discovery-school-nursery-books.mp4?v=2" poster="work/clip-poster.jpg?v=2" muted loop playsinline autoplay disablepictureinpicture preload="metadata" draggable="false" aria-label="Protected clip showing Nursery English 1 and Maths 1 workbooks printed for The Discovery School"></video>
+          <div class="video-shield" id="videoShield" role="button" tabindex="0" aria-label="Pause or play sample video">
+            <span class="video-watermark">Protected sample · Copying not permitted</span>
+            <div class="video-bar">
+              <button type="button" class="video-toggle" id="videoToggle">Pause</button>
+              <div class="video-track" aria-hidden="true"><div class="video-fill" id="videoFill"></div></div>
+              <span>Display only</span>
+            </div>
+          </div>
         </div>
         <div class="facts">
           <span class="eyebrow">The project</span>
@@ -572,7 +587,7 @@ footer a { color: #DCE6F2; text-decoration: none; } footer a:hover { color: #93C
         <p class="lede">Type your school’s name and pick a house. This is how your name and colours carry across the diary, uniform, tie and belt.</p>
         <div class="try" role="group" aria-labelledby="try-label">
           <label id="try-label" for="schoolName">Your school’s name</label>
-          <input id="schoolName" type="text" maxlength="48" value="Sunrise Public School, Lucknow" autocomplete="organization">
+          <input id="schoolName" type="text" maxlength="48" value="The Discovery School" autocomplete="organization">
           <div class="houses" role="group" aria-label="House colour">
             <button type="button" class="house" style="--c:#3B82F6" data-c="#3B82F6" data-h="Raman House" aria-pressed="true"><span class="dot"></span>Raman · Blue</button>
             <button type="button" class="house" style="--c:#B22B2B" data-c="#B22B2B" data-h="Tagore House" aria-pressed="false"><span class="dot"></span>Tagore · Red</button>
@@ -588,7 +603,7 @@ footer a { color: #DCE6F2; text-decoration: none; } footer a:hover { color: #93C
           <div class="nb-band"></div>
           <div class="nb-inner">
             <svg class="nb-crest" style="color:#1E4E8C" viewBox="0 0 44 50"><use href="#crest"/></svg>
-            <div class="nb-school" data-bind="school">Sunrise Public School, Lucknow</div>
+            <div class="nb-school" data-bind="school">The Discovery School</div>
             <div class="nb-motto">School Diary · 2027–28</div>
             <div class="nb-fields"><div>Name</div><div>Class &amp; Section</div><div>Roll No.</div></div>
           </div>
@@ -601,22 +616,22 @@ footer a { color: #DCE6F2; text-decoration: none; } footer a:hover { color: #93C
             <div class="pocket">
               <div class="pocket-band"></div>
               <svg viewBox="0 0 44 50" style="color:#124076"><use href="#crest"/></svg>
-              <span data-bind="mono">SPS</span>
+              <span data-bind="mono">DS</span>
             </div>
           </div>
           <div class="hangtag">
-            <b data-bind="school">Sunrise Public School, Lucknow</b>
+            <b data-bind="school">The Discovery School</b>
             <span>Summer shirt · Size 32</span>
             <em id="cardFoot">Raman House</em>
           </div>
         </div>
         <div class="tie" aria-hidden="true">
           <div class="tie-knot"></div>
-          <div class="tie-blade"><span class="tie-mono" data-bind="mono">SPS</span></div>
+          <div class="tie-blade"><span class="tie-mono" data-bind="mono">DS</span></div>
         </div>
         <div class="belt" aria-hidden="true">
           <div class="belt-strap"></div>
-          <div class="buckle"><span data-bind="mono">SPS</span></div>
+          <div class="buckle"><span data-bind="mono">DS</span></div>
           <div class="belt-strap" style="flex:.35"></div>
         </div>
         <span class="kit-note">Example preview. Final artwork is proofed with your school.</span>
@@ -833,12 +848,38 @@ renderName();
 document.querySelectorAll(".protected").forEach(el => {
   el.addEventListener("contextmenu", e => e.preventDefault());
   el.addEventListener("dragstart", e => e.preventDefault());
+  el.addEventListener("selectstart", e => e.preventDefault());
 });
 document.addEventListener("keydown", e => {
   if ((e.ctrlKey || e.metaKey) && ["s", "S"].includes(e.key) && document.activeElement?.closest?.(".protected")) e.preventDefault();
 });
 
-document.getElementById("workVideo").play?.().catch(() => {});
+const workVideo = document.getElementById("workVideo");
+const videoShield = document.getElementById("videoShield");
+const videoToggle = document.getElementById("videoToggle");
+const videoFill = document.getElementById("videoFill");
+function syncVideoBtn() {
+  if (!videoToggle || !workVideo) return;
+  videoToggle.textContent = workVideo.paused ? "Play" : "Pause";
+}
+function toggleSampleVideo(e) {
+  e.stopPropagation();
+  if (!workVideo) return;
+  if (workVideo.paused) workVideo.play().catch(() => {});
+  else workVideo.pause();
+  syncVideoBtn();
+}
+if (workVideo) {
+  workVideo.addEventListener("play", syncVideoBtn);
+  workVideo.addEventListener("pause", syncVideoBtn);
+  workVideo.addEventListener("timeupdate", () => {
+    if (videoFill && workVideo.duration) videoFill.style.width = ((workVideo.currentTime / workVideo.duration) * 100).toFixed(1) + "%";
+  });
+  workVideo.play?.().catch(() => {});
+}
+videoToggle?.addEventListener("click", toggleSampleVideo);
+videoShield?.addEventListener("click", toggleSampleVideo);
+videoShield?.addEventListener("keydown", e => { if (e.key === " " || e.key === "Enter") { e.preventDefault(); toggleSampleVideo(e); } });
 
 // Calendar
 const MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
