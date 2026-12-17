@@ -33,6 +33,14 @@
 <meta name="twitter:image:alt" content="Custom school workbooks, uniform shirt, tie, belt, medal and trophy supplied across India">
 <link rel="icon" href="img/logo.png?v=2" type="image/png">
 <link rel="apple-touch-icon" href="img/logo.png?v=2">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2EL0V7S9W1"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2EL0V7S9W1');
+</script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -1285,6 +1293,10 @@ form.addEventListener("submit", async e => {
     resultTitle.textContent = "Your request is ready to send";
     resultMsg.textContent = "Click WhatsApp or Email below to send it directly to us, or copy the summary. We reply within one working day.";
   }
+  window.gtag?.("event", "generate_lead", {
+    method: emailed ? "apps_script" : "fallback",
+    products: cats.join(", ")
+  });
 
   form.style.display = "none";
   result.classList.add("show");
@@ -1297,6 +1309,13 @@ document.getElementById("copyBtn").addEventListener("click", async e => {
   setTimeout(() => btn.textContent = "Copy request", 2500);
 });
 document.getElementById("editBtn").addEventListener("click", () => { result.classList.remove("show"); form.style.display = ""; });
+document.addEventListener("click", e => {
+  const a = e.target.closest?.('a[href^="https://wa.me/"], a[href^="mailto:"], a[href^="tel:"]');
+  if (!a) return;
+  const h = a.getAttribute("href") || "";
+  const method = h.startsWith("https://wa.me/") ? "whatsapp" : h.startsWith("mailto:") ? "email" : "phone";
+  window.gtag?.("event", "contact_click", { method });
+});
 </script>
 </body>
 </html>
