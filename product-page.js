@@ -1,6 +1,6 @@
 const CONTACT = {
   email: "orders@schoolsupplyindia.com",
-  phone: "+91 94129 95588",
+  phone: "+91 9412 99 55 88",
   whatsapp: "919412995588",
   quoteApi: "https://script.google.com/macros/s/AKfycbxZ8-gc6eFolN4Jr3ihsTWquiZJtyYwI52ZzEwt1a9dHAbEUw7I4OC-3HYz6oSB296xYw/exec"
 };
